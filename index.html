@@ -437,48 +437,7 @@ body {
 }
 .chat-status .dot { width: 5px; height: 5px; }
 
-/* API Key bar */
-.api-bar {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  gap: 7px;
-  flex-shrink: 0;
-  background: rgba(0,0,0,0.18);
-}
-
-.api-input {
-  flex: 1;
-  background: rgba(0,212,255,0.05);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 7px 11px;
-  color: var(--white);
-  font-size: 0.78rem;
-  font-family: 'Inter', sans-serif;
-  outline: none;
-  min-width: 0;
-  transition: border-color 0.2s;
-}
-.api-input::placeholder { color: rgba(240,246,255,0.28); }
-.api-input:focus { border-color: var(--cyan); }
-
-.api-btn {
-  padding: 7px 13px;
-  background: var(--cyan-dim);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  color: var(--cyan);
-  font-size: 0.65rem;
-  font-family: 'Orbitron', monospace;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.2s, border-color 0.2s;
-  flex-shrink: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-.api-btn:hover, .api-btn:active { background: rgba(0,212,255,0.22); border-color: var(--cyan); }
+/* API bar hidden — key lives in Vercel env vars */
 
 /* Messages */
 .chat-messages {
@@ -712,11 +671,7 @@ body {
     </div>
   </div>
 
-  <div class="api-bar">
-    <input class="api-input" type="password" id="apiKeyInput"
-           placeholder="API Key de DeepSeek..." autocomplete="off"/>
-    <button class="api-btn" onclick="saveApiKey()">GUARDAR</button>
-  </div>
+
 
   <div class="chat-messages" id="chatMessages">
     <div class="msg bot">
@@ -868,19 +823,9 @@ drawer.addEventListener('touchend', e => {
 }, { passive: true });
 
 /* ════════════ CHAT LOGIC ════════════ */
-let apiKey = '';
 const msgsEl  = document.getElementById('chatMessages');
 const inputEl = document.getElementById('chatInput');
 const sendBtn = document.getElementById('sendBtn');
-
-function saveApiKey() {
-  const val = document.getElementById('apiKeyInput').value.trim();
-  if (!val) return;
-  apiKey = val;
-  document.getElementById('apiKeyInput').value = '';
-  document.getElementById('apiKeyInput').placeholder = '✓ API Key guardada';
-  addMsg('bot', 'API Key configurada ✓. Sistema de IA activo. ¿Cuál es tu consulta?');
-}
 
 function handleKey(e) {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
@@ -894,7 +839,6 @@ function autoResize(el) {
 function addMsg(role, text) {
   const div = document.createElement('div');
   div.className = `msg ${role}`;
-  // Sanitize text to prevent XSS
   const escaped = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   div.innerHTML = `
     <span class="msg-label">${role === 'user' ? 'TÚ' : 'INTEL — IA'}</span>
@@ -933,11 +877,6 @@ async function sendMessage() {
   const text = inputEl.value.trim();
   if (!text) return;
 
-  if (!apiKey) {
-    addMsg('bot', '⚠ Ingresa tu API Key de DeepSeek primero para activar la IA.');
-    return;
-  }
-
   inputEl.value = '';
   inputEl.style.height = 'auto';
   sendBtn.disabled = true;
@@ -947,12 +886,9 @@ async function sendMessage() {
   addTyping();
 
   try {
-    const res = await fetch('https://api.deepseek.com/chat/completions', {
+    const res = await fetch('/api/chat', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: 'deepseek-chat',
         messages: history,
@@ -971,7 +907,7 @@ async function sendMessage() {
 
   } catch(err) {
     removeTyping();
-    addMsg('bot', `Error al conectar: ${err.message}\n\nVerifica tu API Key e intenta de nuevo.`);
+    addMsg('bot', `Error al conectar con la IA: ${err.message}`);
   }
 
   sendBtn.disabled = false;
