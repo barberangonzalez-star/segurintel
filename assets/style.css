@@ -72,31 +72,46 @@ section{padding:clamp(60px,9vw,104px) clamp(16px,5vw,64px)}
 
 /* ── PAGE HEADER (subpages) ── */
 .page-header{
-  padding:calc(var(--nav-h) + 56px) clamp(16px,5vw,64px) 56px;
+  padding:calc(var(--nav-h) + 64px) clamp(16px,5vw,64px) 72px;
   text-align:center;
   background:var(--bg-s);
   border-bottom:1px solid var(--borde);
   position:relative;
   overflow:hidden;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
 }
-.page-header::before{
-  content:'';
-  position:absolute;
-  top:-120px;right:-120px;
-  width:420px;height:420px;
-  border-radius:50%;
+/* light (no photo) — decorative blobs */
+.page-header:not(.has-photo)::before{
+  content:'';position:absolute;top:-120px;right:-120px;
+  width:420px;height:420px;border-radius:50%;
   background:radial-gradient(circle,rgba(41,171,226,.12) 0%,transparent 70%);
   pointer-events:none;
 }
-.page-header::after{
-  content:'';
-  position:absolute;
-  bottom:-80px;left:-80px;
-  width:300px;height:300px;
-  border-radius:50%;
+.page-header:not(.has-photo)::after{
+  content:'';position:absolute;bottom:-80px;left:-80px;
+  width:300px;height:300px;border-radius:50%;
   background:radial-gradient(circle,rgba(13,27,110,.07) 0%,transparent 70%);
   pointer-events:none;
 }
+/* photo variant — overlay */
+.page-header.has-photo::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(13,27,110,.75) 0%,rgba(13,27,110,.48) 50%,rgba(0,0,0,.58) 100%);
+  z-index:0;pointer-events:none;
+}
+.page-header.has-photo .section-label{color:rgba(255,255,255,.82)}
+.page-header.has-photo .section-title{color:#fff;-webkit-text-fill-color:#fff}
+.page-header.has-photo .section-title span{color:var(--azul-cyan)}
+.page-header.has-photo .section-sub{color:rgba(255,255,255,.8)}
+.page-header.has-photo .section-divider{background:#fff;opacity:.4}
+.page-header.has-photo .breadcrumb{
+  background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);
+  color:rgba(255,255,255,.75);box-shadow:none;backdrop-filter:blur(6px);
+}
+.page-header.has-photo .breadcrumb a{color:#fff}
+.page-header.has-photo .breadcrumb .sep{color:rgba(255,255,255,.4)}
 .page-header-inner{position:relative;z-index:1}
 .page-header .section-title{font-size:clamp(1.7rem,5vw,2.7rem)}
 .page-header .section-sub{margin:0 auto}
