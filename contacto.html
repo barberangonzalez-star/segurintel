@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070B18">
+<meta name="description" content="Contacta a Segurintel — Seguridad Integral en la Región de Aysén. Solicita cotización o asesoría en seguridad y conectividad.">
+<title>Contacto — Segurintel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+/* Why-choose section */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 40px;
+}
+.why-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: rgba(0,212,255,0.03);
+}
+.why-num {
+  width: 34px; height: 34px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px var(--cyan-glow);
+}
+.why-text strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+.why-text span { font-size: 0.82rem; color: var(--gray); line-height: 1.55; }
+@media (min-width: 640px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ════ NAVBAR ════ -->
+<nav id="navbar">
+  <a href="/" class="nav-logo">
+    <img src="/assets/images/logo.png" alt="Segurintel" class="nav-logo-img" onerror="this.style.display='none'">
+    <span class="nav-logo-name">SEGURINTEL</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#about">Nosotros</a></li>
+    <li><a href="/servicios">Servicios</a></li>
+    <li><a href="/comunicaciones">Comunicaciones</a></li>
+    <li><a href="/contacto">Contacto</a></li>
+  </ul>
+  <a href="/contacto" class="btn btn-primary nav-cta">Contáctanos</a>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div id="mobileMenu">
+  <a href="/#about"         onclick="closeMobileMenu()">Nosotros</a>
+  <a href="/servicios"      onclick="closeMobileMenu()">Servicios</a>
+  <a href="/comunicaciones" onclick="closeMobileMenu()">Comunicaciones</a>
+  <a href="/contacto"       onclick="closeMobileMenu()">Contacto</a>
+</div>
+
+
+<!-- ════ PAGE HEADER ════ -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="/">Inicio</a>
+      <span class="sep">›</span>
+      <span>Contacto</span>
+    </div>
+    <span class="section-label">Hablemos</span>
+    <h1 class="section-title"><span>Contáctanos</span></h1>
+    <p class="section-sub">Estamos en la Región de Aysén, listos para atenderte. Cuéntanos tu proyecto y te proponemos la mejor solución.</p>
+  </div>
+</header>
+
+
+<!-- ════ CONTACTO ════ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+
+      <!-- Info + why -->
+      <div>
+        <span class="section-label">Información de contacto</span>
+        <h2 class="section-title">Estamos a tu <span>disposición</span></h2>
+        <div class="section-divider"></div>
+
+        <div class="contact-info-items">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-val"><a href="mailto:contacto.segurintel@gmail.com">contacto.segurintel@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Teléfono</div>
+              <div class="contact-info-val">Por confirmar</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Cobertura</div>
+              <div class="contact-info-val">Región de Aysén, Chile</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-item">
+            <div class="why-num">01</div>
+            <div class="why-text">
+              <strong>Respuesta rápida</strong>
+              <span>Te respondemos dentro de las 24 horas hábiles.</span>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">02</div>
+            <div class="why-text">
+              <strong>Visita técnica</strong>
+              <span>Evaluamos tu propiedad sin costo inicial.</span>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">03</div>
+            <div class="why-text">
+              <strong>Cotización a medida</strong>
+              <span>Soluciones para cualquier presupuesto.</span>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">04</div>
+            <div class="why-text">
+              <strong>Equipo local</strong>
+              <span>Conocemos el terreno y las necesidades de Aysén.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form class="contact-form" onsubmit="handleContactSubmit(event)" novalidate>
+        <div style="margin-bottom:4px;">
+          <p style="font-family:'Orbitron',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px;">Envíanos tu consulta</p>
+          <p style="font-size:0.84rem;color:var(--gray);">Completa el formulario y te contactamos a la brevedad.</p>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="nombre">Nombre *</label>
+            <input class="form-input" type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email *</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="telefono">Teléfono</label>
+          <input class="form-input" type="tel" id="telefono" name="telefono" placeholder="+56 9 XXXX XXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="servicio">Servicio de interés</label>
+          <select class="form-input" id="servicio" name="servicio">
+            <option value="" disabled selected>Selecciona un servicio...</option>
+            <option value="camaras">Cámaras de Seguridad</option>
+            <option value="alarmas">Alarmas WiFi / 4G</option>
+            <option value="gps">Sensores y GPS</option>
+            <option value="portones">Portones Electrónicos</option>
+            <option value="ganadera">Seguridad Ganadera</option>
+            <option value="asesoria">Asesoría en Seguridad</option>
+            <option value="starlink">Instalación Starlink</option>
+            <option value="redes">Redes y Conectividad</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mensaje">Mensaje *</label>
+          <textarea class="form-input" id="mensaje" name="mensaje" placeholder="Cuéntanos sobre tu proyecto, propiedad y necesidades específicas..." required style="min-height:130px;"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px 24px;font-size:0.68rem;">
+          Enviar mensaje
+        </button>
+        <p style="font-size:0.75rem;color:var(--gray);text-align:center;margin-top:4px;">Al enviar abrirás tu cliente de correo con el mensaje listo.</p>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <img src="/assets/images/logo.png" alt="" class="footer-logo-img" onerror="this.style.display='none'">
+          <span class="footer-logo-name">SEGURINTEL</span>
+        </div>
+        <p class="footer-tagline">Seguridad Integral — Región de Aysén</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="/#about">Nosotros</a>
+        <a href="/servicios">Servicios</a>
+        <a href="/comunicaciones">Comunicaciones</a>
+        <a href="/contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Segurintel. Todos los derechos reservados.</p>
+      <p class="footer-copy">Región de Aysén, Chile</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ════ CHAT ════ -->
+<button id="chatFab" aria-label="Abrir asistente IA" onclick="toggleChat()">
+  <svg class="icon-open"  viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+  <svg class="icon-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  <span class="fab-badge" id="fabBadge">1</span>
+</button>
+<div id="chatOverlay" onclick="toggleChat()"></div>
+<div id="chatDrawer" role="dialog" aria-label="Asistente Intel IA">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div><div class="chat-title">INTEL — IA SEGURINTEL</div><div class="chat-sub">Asistente de seguridad</div></div>
+    <div class="chat-status"><div class="dot"></div>EN LÍNEA</div>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">
+      <span class="msg-label">INTEL — IA</span>
+      <div class="msg-bubble">Hola. Soy Intel, el asistente de Segurintel.
+
+¿No sabes qué servicio necesitas? Cuéntame tu situación y te oriento antes de que envíes el formulario.</div>
+    </div>
+  </div>
+  <div class="chat-footer">
+    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Escribe tu consulta..." onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()" aria-label="Enviar">
+      <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="/assets/main.js"></script>
+</body>
+</html>

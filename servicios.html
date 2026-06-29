@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070B18">
+<meta name="description" content="Servicios de seguridad de Segurintel: cámaras, alarmas, GPS, portones, seguridad ganadera y asesorías en la Región de Aysén.">
+<title>Servicios — Segurintel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<!-- ════ NAVBAR ════ -->
+<nav id="navbar">
+  <a href="/" class="nav-logo">
+    <img src="/assets/images/logo.png" alt="Segurintel" class="nav-logo-img" onerror="this.style.display='none'">
+    <span class="nav-logo-name">SEGURINTEL</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#about">Nosotros</a></li>
+    <li><a href="/servicios">Servicios</a></li>
+    <li><a href="/comunicaciones">Comunicaciones</a></li>
+    <li><a href="/contacto">Contacto</a></li>
+  </ul>
+  <a href="/contacto" class="btn btn-primary nav-cta">Contáctanos</a>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div id="mobileMenu">
+  <a href="/#about"         onclick="closeMobileMenu()">Nosotros</a>
+  <a href="/servicios"      onclick="closeMobileMenu()">Servicios</a>
+  <a href="/comunicaciones" onclick="closeMobileMenu()">Comunicaciones</a>
+  <a href="/contacto"       onclick="closeMobileMenu()">Contacto</a>
+</div>
+
+
+<!-- ════ PAGE HEADER ════ -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="/">Inicio</a>
+      <span class="sep">›</span>
+      <span>Servicios</span>
+    </div>
+    <span class="section-label">Lo que ofrecemos</span>
+    <h1 class="section-title">Nuestros <span>Servicios</span></h1>
+    <p class="section-sub">Soluciones completas de seguridad adaptadas a cada necesidad y presupuesto para hogares, empresas y el sector ganadero en la Región de Aysén.</p>
+  </div>
+</header>
+
+
+<!-- ════ SERVICIOS ════ -->
+<section id="services">
+  <div class="section-inner">
+    <div class="services-grid">
+
+      <!-- Card 1: Cámaras -->
+      <div class="service-card">
+        <div class="card-img-wrap">
+          <img src="/assets/images/camaras.jpg" alt="Cámaras de Seguridad" loading="lazy" onerror="this.style.opacity='0'">
+        </div>
+        <div class="card-body">
+          <div class="card-icon-row">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div>
+            <h2 class="card-title">Cámaras de Seguridad</h2>
+          </div>
+          <p class="card-desc">Sistemas de videovigilancia IP, analógica y WiFi para hogares y empresas, con monitoreo remoto desde tu celular.</p>
+          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
+            <span>Ver más</span>
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+          <div class="card-expand"><div class="card-expand-inner">
+            <p><strong>Tecnologías disponibles:</strong></p>
+            <ul>
+              <li><strong>Cámaras IP</strong> — Alta resolución (HD, Full HD, 4K), visión remota desde celular o PC, almacenamiento en nube o NVR.</li>
+              <li><strong>Cámaras analógicas CCTV</strong> — Económicas y confiables, con grabación en DVR. No requieren internet.</li>
+              <li><strong>Cámaras WiFi</strong> — Instalación simple, ideales para casas y oficinas pequeñas. Con audio y detección de movimiento.</li>
+              <li><strong>Cámaras PTZ</strong> — Control remoto de giro, inclinación y zoom. Perfectas para grandes espacios.</li>
+              <li><strong>Visión nocturna IR</strong> — Grabación en completa oscuridad. Algunos modelos capturan color de noche.</li>
+              <li><strong>Detección inteligente</strong> — Alertas al celular con IA que diferencia personas, animales y vehículos.</li>
+              <li><strong>Reconocimiento facial y de patentes</strong> — Para sistemas comerciales avanzados.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Card 2: Alarmas -->
+      <div class="service-card">
+        <div class="card-img-wrap">
+          <img src="/assets/images/alarmas.jpg" alt="Alarmas WiFi / 4G" loading="lazy" onerror="this.style.opacity='0'">
+        </div>
+        <div class="card-body">
+          <div class="card-icon-row">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
+            <h2 class="card-title">Alarmas WiFi / 4G</h2>
+          </div>
+          <p class="card-desc">Sistemas de alarma inalámbricos para casas y negocios, con automonitoreo por app. Sin contratos ni pagos mensuales.</p>
+          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
+            <span>Ver más</span>
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+          <div class="card-expand"><div class="card-expand-inner">
+            <p>Instalamos alarmas WiFi/4G que combinan tecnología avanzada con facilidad de uso. Son sistemas 100% inalámbricos, lo que simplifica la instalación sin necesidad de obras.</p>
+            <p><strong>Características:</strong></p>
+            <ul>
+              <li>Control total desde app móvil — monitorea tu propiedad desde cualquier lugar.</li>
+              <li>Pago único, sin mensualidades ni contratos.</li>
+              <li>Sensores de puertas, ventanas y movimiento incluidos.</li>
+              <li>Sirena integrada y notificaciones instantáneas.</li>
+              <li>Compatible con cámaras y otros sistemas de seguridad.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Card 3: Sensores y GPS -->
+      <div class="service-card">
+        <div class="card-img-wrap">
+          <img src="/assets/images/sensores.jpg" alt="Sensores y GPS" loading="lazy" onerror="this.style.opacity='0'">
+        </div>
+        <div class="card-body">
+          <div class="card-icon-row">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3c-.46-4.17-3.77-7.48-7.94-7.94V1h-2v2.06C6.83 3.52 3.52 6.83 3.06 11H1v2h2.06c.46 4.17 3.77 7.48 7.94 7.94V23h2v-2.06c4.17-.46 7.48-3.77 7.94-7.94H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></div>
+            <h2 class="card-title">Sensores y GPS</h2>
+          </div>
+          <p class="card-desc">Sensores de movimiento PIR y dispositivos GPS para rastreo de personas, vehículos y ganado en tiempo real.</p>
+          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
+            <span>Ver más</span>
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+          <div class="card-expand"><div class="card-expand-inner">
+            <p><strong>Sensores PIR (Infrarrojo Pasivo):</strong><br>Detectan cambios en la radiación infrarroja emitida por cuerpos calientes. Bajo consumo, económicos y confiables. Usados en alarmas, luces automáticas y domótica.</p>
+            <p><strong>Rastreo GPS:</strong><br>Tecnología de posicionamiento global para localizar vehículos, flotas o ganado en tiempo real. Ideal para:</p>
+            <ul>
+              <li>Gestión de flotas comerciales</li>
+              <li>Rastreo de vehículos personales</li>
+              <li>Localización de ganado en campos extensos</li>
+              <li>Integración con apps móviles y plataformas web</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Card 4: Portones -->
+      <div class="service-card">
+        <div class="card-img-wrap">
+          <img src="/assets/images/portones.jpg" alt="Portones Electrónicos" loading="lazy" onerror="this.style.opacity='0'">
+        </div>
+        <div class="card-body">
+          <div class="card-icon-row">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M19 19V5c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2v14H3v2h18v-2h-2zm-9-6c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg></div>
+            <h2 class="card-title">Portones Electrónicos</h2>
+          </div>
+          <p class="card-desc">Automatización de accesos para viviendas, garajes y empresas. Control remoto, app móvil y sensores de seguridad incluidos.</p>
+          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
+            <span>Ver más</span>
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+          <div class="card-expand"><div class="card-expand-inner">
+            <p>Instalamos y configuramos portones eléctricos para accesos residenciales y comerciales, con motor de alta durabilidad.</p>
+            <p><strong>Tipos:</strong></p>
+            <ul>
+              <li><strong>Deslizantes</strong> — Se desplazan horizontalmente. Ideales para espacios reducidos.</li>
+              <li><strong>Abatibles</strong> — Abren hacia adentro o afuera. Comunes en residencias y grandes entradas.</li>
+            </ul>
+            <p><strong>Ventajas:</strong></p>
+            <ul>
+              <li>Abre y cierra sin bajar del vehículo</li>
+              <li>Control por mando a distancia o app móvil</li>
+              <li>Sensores que detienen el portón ante obstáculos</li>
+              <li>Compatible con intercomunicadores, cámaras y lectores biométricos</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Card 5: Ganadera -->
+      <div class="service-card">
+        <div class="card-img-wrap">
+          <img src="/assets/images/ganadera.jpg" alt="Seguridad Ganadera" loading="lazy" onerror="this.style.opacity='0'">
+        </div>
+        <div class="card-body">
+          <div class="card-icon-row">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg></div>
+            <h2 class="card-title">Seguridad Ganadera</h2>
+          </div>
+          <p class="card-desc">Soluciones tecnológicas para proteger tu ganado e instalaciones rurales: GPS, cámaras, drones y cercas electrificadas.</p>
+          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
+            <span>Ver más</span>
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+          <div class="card-expand"><div class="card-expand-inner">
+            <p>Solución especializada para el sector ganadero de la Patagonia. Combinamos tecnología con el conocimiento del entorno rural de Aysén.</p>
+            <p><strong>Nuestras soluciones:</strong></p>
+            <ul>
+              <li><strong>Identificación de ganado</strong> — Microchips, RFID y marcas.</li>
+              <li><strong>GPS en animales</strong> — Localización en tiempo real en campos extensos.</li>
+              <li><strong>Cámaras y drones</strong> — Vigilancia de pastizales y detección de intrusos.</li>
+              <li><strong>Alarmas de intrusión</strong> — Sensores en cercas y almacenes.</li>
+              <li><strong>Cercas electrificadas</strong> — Control de perímetro.</li>
+              <li><strong>Cámaras termográficas</strong> — Detección nocturna.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Card 6: Asesorías -->
+      <div class="service-card">
+        <div class="card-img-wrap">
+          <img src="/assets/images/asesorias.jpg" alt="Asesorías en Seguridad" loading="lazy" onerror="this.style.opacity='0'">
+        </div>
+        <div class="card-body">
+          <div class="card-icon-row">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
+            <h2 class="card-title">Asesorías en Seguridad</h2>
+          </div>
+          <p class="card-desc">Diagnóstico y planificación de seguridad para instalaciones residenciales, comerciales e industriales, con soluciones a tu medida.</p>
+          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
+            <span>Ver más</span>
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+          <div class="card-expand"><div class="card-expand-inner">
+            <p>Evaluamos tus instalaciones y diseñamos un plan adaptado a tus riesgos y presupuesto.</p>
+            <p><strong>Áreas de asesoría:</strong></p>
+            <ul>
+              <li><strong>Seguridad física</strong> — Control de accesos, cerraduras electrónicas, biométricos, iluminación.</li>
+              <li><strong>Detección de intrusos</strong> — Sensores PIR, magnéticos, alarmas perimetrales.</li>
+              <li><strong>Control de incendios</strong> — Detectores de humo, rociadores, extintores.</li>
+              <li><strong>Ciberseguridad</strong> — Protección de redes y dispositivos IoT.</li>
+            </ul>
+            <p>Realizamos visita técnica, informe diagnóstico y propuesta documentada.</p>
+          </div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ CTA ════ -->
+<div class="cta-band">
+  <h2>¿Listo para proteger lo que importa?</h2>
+  <p>Cuéntanos tu caso y te proponemos la solución más adecuada para tu presupuesto.</p>
+  <div class="cta-actions">
+    <a href="/contacto" class="btn btn-primary">Solicitar cotización</a>
+    <a href="/comunicaciones" class="btn btn-outline">Ver comunicaciones</a>
+  </div>
+</div>
+
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <img src="/assets/images/logo.png" alt="" class="footer-logo-img" onerror="this.style.display='none'">
+          <span class="footer-logo-name">SEGURINTEL</span>
+        </div>
+        <p class="footer-tagline">Seguridad Integral — Región de Aysén</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="/#about">Nosotros</a>
+        <a href="/servicios">Servicios</a>
+        <a href="/comunicaciones">Comunicaciones</a>
+        <a href="/contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Segurintel. Todos los derechos reservados.</p>
+      <p class="footer-copy">Región de Aysén, Chile</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ════ CHAT ════ -->
+<button id="chatFab" aria-label="Abrir asistente IA" onclick="toggleChat()">
+  <svg class="icon-open"  viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+  <svg class="icon-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  <span class="fab-badge" id="fabBadge">1</span>
+</button>
+<div id="chatOverlay" onclick="toggleChat()"></div>
+<div id="chatDrawer" role="dialog" aria-label="Asistente Intel IA">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div><div class="chat-title">INTEL — IA SEGURINTEL</div><div class="chat-sub">Asistente de seguridad</div></div>
+    <div class="chat-status"><div class="dot"></div>EN LÍNEA</div>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">
+      <span class="msg-label">INTEL — IA</span>
+      <div class="msg-bubble">Hola. Soy Intel, el asistente de Segurintel.
+
+¿Tienes dudas sobre alguno de nuestros servicios? Puedo orientarte sobre cámaras, alarmas, portones, GPS y más.</div>
+    </div>
+  </div>
+  <div class="chat-footer">
+    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Escribe tu consulta..." onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()" aria-label="Enviar">
+      <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="/assets/main.js"></script>
+</body>
+</html>

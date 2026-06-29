@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070B18">
+<meta name="description" content="Comunicaciones y conectividad en Aysén: redes LAN/WAN, WiFi de largo alcance, cableado estructurado e instalación Starlink.">
+<title>Comunicaciones — Segurintel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.comms-page-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 48px;
+}
+.comms-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-mid);
+  transition: border-color 0.22s, box-shadow 0.22s;
+}
+.comms-feature:hover {
+  border-color: rgba(0,212,255,0.36);
+  box-shadow: 0 4px 24px rgba(0,212,255,0.07);
+}
+.comms-feature-icon {
+  width: 44px; height: 44px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px var(--cyan-glow);
+}
+.comms-feature-icon svg { width: 22px; height: 22px; fill: white; }
+.comms-feature-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.comms-feature-desc { font-size: 0.86rem; color: var(--gray); line-height: 1.65; }
+@media (min-width: 640px)  { .comms-page-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .comms-page-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.starlink-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+.starlink-hero-img {
+  border-radius: 7px;
+  overflow: hidden;
+  height: 300px;
+  background: linear-gradient(135deg, #091223, #1B4FC8);
+  border: 1px solid var(--border);
+}
+.starlink-hero-img img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 768px) { .starlink-hero { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ════ NAVBAR ════ -->
+<nav id="navbar">
+  <a href="/" class="nav-logo">
+    <img src="/assets/images/logo.png" alt="Segurintel" class="nav-logo-img" onerror="this.style.display='none'">
+    <span class="nav-logo-name">SEGURINTEL</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#about">Nosotros</a></li>
+    <li><a href="/servicios">Servicios</a></li>
+    <li><a href="/comunicaciones">Comunicaciones</a></li>
+    <li><a href="/contacto">Contacto</a></li>
+  </ul>
+  <a href="/contacto" class="btn btn-primary nav-cta">Contáctanos</a>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div id="mobileMenu">
+  <a href="/#about"         onclick="closeMobileMenu()">Nosotros</a>
+  <a href="/servicios"      onclick="closeMobileMenu()">Servicios</a>
+  <a href="/comunicaciones" onclick="closeMobileMenu()">Comunicaciones</a>
+  <a href="/contacto"       onclick="closeMobileMenu()">Contacto</a>
+</div>
+
+
+<!-- ════ PAGE HEADER ════ -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="/">Inicio</a>
+      <span class="sep">›</span>
+      <span>Comunicaciones</span>
+    </div>
+    <span class="section-label">Conectividad</span>
+    <h1 class="section-title">Comunicaciones para <span>zonas remotas</span></h1>
+    <p class="section-sub">Diseñamos e implementamos soluciones de conectividad para hogares, oficinas y empresas en toda la Región de Aysén, incluyendo las zonas más alejadas de la Patagonia.</p>
+  </div>
+</header>
+
+
+<!-- ════ SERVICIOS DE RED ════ -->
+<section id="comms" style="background: var(--bg);">
+  <div class="section-inner">
+    <span class="section-label">Infraestructura de red</span>
+    <h2 class="section-title">Soluciones de <span>red y conectividad</span></h2>
+    <div class="section-divider"></div>
+
+    <div class="comms-page-grid">
+
+      <div class="comms-feature">
+        <div class="comms-feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+        <div>
+          <div class="comms-feature-title">Redes LAN / WAN</div>
+          <p class="comms-feature-desc">Diseño e implementación de redes locales y de área amplia para empresas, escuelas y organismos públicos.</p>
+        </div>
+      </div>
+
+      <div class="comms-feature">
+        <div class="comms-feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+        <div>
+          <div class="comms-feature-title">WiFi de largo alcance</div>
+          <p class="comms-feature-desc">Redes WiFi que cubren bodegas, galpones, terrenos y establecimientos con gran superficie.</p>
+        </div>
+      </div>
+
+      <div class="comms-feature">
+        <div class="comms-feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        </div>
+        <div>
+          <div class="comms-feature-title">Routers y switches</div>
+          <p class="comms-feature-desc">Configuración de equipos de red: routers, switches administrables y access points de grado empresarial.</p>
+        </div>
+      </div>
+
+      <div class="comms-feature">
+        <div class="comms-feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h10c2.76 0 5-2.24 5-5s-2.24-5-5-5zM7 15c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>
+        </div>
+        <div>
+          <div class="comms-feature-title">Cableado estructurado</div>
+          <p class="comms-feature-desc">Instalación de cableado UTP certificado para redes de datos y telefonía IP en edificios y recintos.</p>
+        </div>
+      </div>
+
+      <div class="comms-feature">
+        <div class="comms-feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        </div>
+        <div>
+          <div class="comms-feature-title">Seguridad de red</div>
+          <p class="comms-feature-desc">Firewall, segmentación de redes, VPN y protección de dispositivos IoT y cámaras IP conectadas.</p>
+        </div>
+      </div>
+
+      <div class="comms-feature">
+        <div class="comms-feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div>
+          <div class="comms-feature-title">Zonas rurales</div>
+          <p class="comms-feature-desc">Soluciones especiales para predios, estancias y sectores sin infraestructura de telecomunicaciones convencional.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ STARLINK ════ -->
+<section style="background: var(--bg-mid); padding: clamp(64px,10vw,104px) clamp(16px,5vw,80px);">
+  <div class="section-inner">
+
+    <div class="starlink-hero">
+      <div>
+        <span class="section-label">Internet satelital</span>
+        <h2 class="section-title">Instalación y asesoría <span>Starlink</span></h2>
+        <div class="section-divider"></div>
+        <p style="font-size:clamp(0.88rem,2vw,0.96rem);color:var(--gray);line-height:1.78;margin-bottom:14px;">
+          Somos especialistas en la instalación y configuración de Internet Satelital Starlink — la solución ideal para empresas, escuelas rurales y hogares sin acceso a internet convencional.
+        </p>
+        <p style="font-size:clamp(0.88rem,2vw,0.96rem);color:var(--gray);line-height:1.78;">
+          Starlink opera con miles de satélites en órbita baja (550 km), lo que entrega baja latencia (20–40 ms) y alta velocidad (100–250 Mbps). Perfecto para videollamadas, trabajo remoto y streaming en cualquier punto de Aysén.
+        </p>
+      </div>
+      <div class="starlink-hero-img">
+        <img src="/assets/images/starlink.jpg" alt="Instalación Starlink" loading="lazy" onerror="this.style.opacity='0'">
+      </div>
+    </div>
+
+    <div class="starlink-block">
+      <div class="starlink-badge">
+        <div class="dot"></div>
+        Servicio disponible en toda la Región
+      </div>
+      <div class="starlink-title">¿Qué incluye nuestra <span>instalación</span>?</div>
+      <div class="starlink-includes">
+        <div class="starlink-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4-4 1.41-1.41L10 13.67l6.59-6.59L18 8.5l-8 8z"/></svg>
+          Asesoría en compra del kit Starlink
+        </div>
+        <div class="starlink-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4-4 1.41-1.41L10 13.67l6.59-6.59L18 8.5l-8 8z"/></svg>
+          Instalación de antena en punto óptimo
+        </div>
+        <div class="starlink-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4-4 1.41-1.41L10 13.67l6.59-6.59L18 8.5l-8 8z"/></svg>
+          Configuración completa del router
+        </div>
+        <div class="starlink-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4-4 1.41-1.41L10 13.67l6.59-6.59L18 8.5l-8 8z"/></svg>
+          Routers adicionales y extensores WiFi
+        </div>
+        <div class="starlink-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4-4 1.41-1.41L10 13.67l6.59-6.59L18 8.5l-8 8z"/></svg>
+          Ampliación de red alámbrica UTP
+        </div>
+        <div class="starlink-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4-4 1.41-1.41L10 13.67l6.59-6.59L18 8.5l-8 8z"/></svg>
+          Zonas de cobertura WiFi en toda la propiedad
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════ CTA ════ -->
+<div class="cta-band">
+  <h2>¿Necesitas conectividad en una <span>zona remota</span>?</h2>
+  <p>Cuéntanos tu ubicación y requerimientos. Diseñamos la solución ideal para tu caso.</p>
+  <div class="cta-actions">
+    <a href="/contacto"  class="btn btn-primary">Solicitar asesoría</a>
+    <a href="/servicios" class="btn btn-outline">Ver todos los servicios</a>
+  </div>
+</div>
+
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <img src="/assets/images/logo.png" alt="" class="footer-logo-img" onerror="this.style.display='none'">
+          <span class="footer-logo-name">SEGURINTEL</span>
+        </div>
+        <p class="footer-tagline">Seguridad Integral — Región de Aysén</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="/#about">Nosotros</a>
+        <a href="/servicios">Servicios</a>
+        <a href="/comunicaciones">Comunicaciones</a>
+        <a href="/contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Segurintel. Todos los derechos reservados.</p>
+      <p class="footer-copy">Región de Aysén, Chile</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ════ CHAT ════ -->
+<button id="chatFab" aria-label="Abrir asistente IA" onclick="toggleChat()">
+  <svg class="icon-open"  viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+  <svg class="icon-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  <span class="fab-badge" id="fabBadge">1</span>
+</button>
+<div id="chatOverlay" onclick="toggleChat()"></div>
+<div id="chatDrawer" role="dialog" aria-label="Asistente Intel IA">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div><div class="chat-title">INTEL — IA SEGURINTEL</div><div class="chat-sub">Asistente de seguridad</div></div>
+    <div class="chat-status"><div class="dot"></div>EN LÍNEA</div>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">
+      <span class="msg-label">INTEL — IA</span>
+      <div class="msg-bubble">Hola. Soy Intel, el asistente de Segurintel.
+
+¿Tienes preguntas sobre conectividad, redes o instalación de Starlink en tu zona? Con gusto te oriento.</div>
+    </div>
+  </div>
+  <div class="chat-footer">
+    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Escribe tu consulta..." onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()" aria-label="Enviar">
+      <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="/assets/main.js"></script>
+</body>
+</html>
