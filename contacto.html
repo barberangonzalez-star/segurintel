@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#070B18">
+<meta name="theme-color" content="#0D1B6E">
 <meta name="description" content="Contacta a Segurintel — Seguridad Integral en la Región de Aysén. Solicita cotización o asesoría en seguridad y conectividad.">
 <title>Contacto — Segurintel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,42 +11,43 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <style>
-/* Why-choose section */
 .why-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
-  margin-top: 40px;
+  gap: 12px;
+  margin-top: 28px;
 }
 .why-item {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: rgba(0,212,255,0.03);
+  padding: 14px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--sh-card);
+  transition: border-color 0.2s;
 }
+.why-item:hover { border-color: var(--acento); }
 .why-num {
   width: 34px; height: 34px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  border-radius: 7px;
+  background: var(--grad);
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Orbitron', monospace;
-  font-size: 0.72rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.68rem;
   font-weight: 700;
   color: white;
   flex-shrink: 0;
-  box-shadow: 0 0 10px var(--cyan-glow);
 }
 .why-text strong {
   display: block;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--white);
-  margin-bottom: 3px;
+  color: var(--txt);
+  margin-bottom: 2px;
 }
-.why-text span { font-size: 0.82rem; color: var(--gray); line-height: 1.55; }
+.why-text span { font-size: 0.82rem; color: var(--txt-s); line-height: 1.55; }
 @media (min-width: 640px) { .why-grid { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
@@ -167,9 +168,9 @@
 
       <!-- Form -->
       <form class="contact-form" onsubmit="handleContactSubmit(event)" novalidate>
-        <div style="margin-bottom:4px;">
-          <p style="font-family:'Orbitron',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px;">Envíanos tu consulta</p>
-          <p style="font-size:0.84rem;color:var(--gray);">Completa el formulario y te contactamos a la brevedad.</p>
+        <div style="margin-bottom:14px;">
+          <p style="font-family:'Orbitron',sans-serif;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--acento);margin-bottom:6px;">Envíanos tu consulta</p>
+          <p style="font-size:0.84rem;color:var(--txt-s);">Completa el formulario y te contactamos a la brevedad.</p>
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -207,7 +208,7 @@
         <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px 24px;font-size:0.68rem;">
           Enviar mensaje
         </button>
-        <p style="font-size:0.75rem;color:var(--gray);text-align:center;margin-top:4px;">Al enviar abrirás tu cliente de correo con el mensaje listo.</p>
+        <p style="font-size:0.75rem;color:var(--txt-s);text-align:center;margin-top:8px;">Al enviar abrirás tu cliente de correo con el mensaje listo.</p>
       </form>
 
     </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#070B18">
+<meta name="theme-color" content="#0D1B6E">
 <meta name="description" content="Comunicaciones y conectividad en Aysén: redes LAN/WAN, WiFi de largo alcance, cableado estructurado e instalación Starlink.">
 <title>Comunicaciones — Segurintel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,32 +22,33 @@
   align-items: flex-start;
   gap: 16px;
   padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--bg-mid);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--sh-card);
   transition: border-color 0.22s, box-shadow 0.22s;
 }
 .comms-feature:hover {
-  border-color: rgba(0,212,255,0.36);
-  box-shadow: 0 4px 24px rgba(0,212,255,0.07);
+  border-color: var(--acento);
+  box-shadow: 0 6px 28px rgba(13,27,110,0.12);
 }
 .comms-feature-icon {
   width: 44px; height: 44px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  border-radius: 9px;
+  background: var(--grad);
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 0 14px var(--cyan-glow);
 }
 .comms-feature-icon svg { width: 22px; height: 22px; fill: white; }
 .comms-feature-title {
-  font-family: 'Orbitron', monospace;
+  font-family: 'Orbitron', sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  color: var(--txt);
   margin-bottom: 6px;
 }
-.comms-feature-desc { font-size: 0.86rem; color: var(--gray); line-height: 1.65; }
+.comms-feature-desc { font-size: 0.86rem; color: var(--txt-s); line-height: 1.65; }
 @media (min-width: 640px)  { .comms-page-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) { .comms-page-grid { grid-template-columns: repeat(3, 1fr); } }
 
@@ -59,11 +60,11 @@
   margin-bottom: 40px;
 }
 .starlink-hero-img {
-  border-radius: 7px;
+  border-radius: 12px;
   overflow: hidden;
   height: 300px;
-  background: linear-gradient(135deg, #091223, #1B4FC8);
-  border: 1px solid var(--border);
+  background: var(--grad);
+  border: 1px solid var(--borde);
 }
 .starlink-hero-img img { width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 768px) { .starlink-hero { grid-template-columns: 1fr 1fr; } }
@@ -186,7 +187,7 @@
 
 
 <!-- ════ STARLINK ════ -->
-<section style="background: var(--bg-mid); padding: clamp(64px,10vw,104px) clamp(16px,5vw,80px);">
+<section style="background: var(--bg-s); padding: clamp(64px,10vw,104px) clamp(16px,5vw,80px);">
   <div class="section-inner">
 
     <div class="starlink-hero">
@@ -194,10 +195,10 @@
         <span class="section-label">Internet satelital</span>
         <h2 class="section-title">Instalación y asesoría <span>Starlink</span></h2>
         <div class="section-divider"></div>
-        <p style="font-size:clamp(0.88rem,2vw,0.96rem);color:var(--gray);line-height:1.78;margin-bottom:14px;">
+        <p style="font-size:clamp(0.88rem,2vw,0.96rem);color:var(--txt-s);line-height:1.78;margin-bottom:14px;">
           Somos especialistas en la instalación y configuración de Internet Satelital Starlink — la solución ideal para empresas, escuelas rurales y hogares sin acceso a internet convencional.
         </p>
-        <p style="font-size:clamp(0.88rem,2vw,0.96rem);color:var(--gray);line-height:1.78;">
+        <p style="font-size:clamp(0.88rem,2vw,0.96rem);color:var(--txt-s);line-height:1.78;">
           Starlink opera con miles de satélites en órbita baja (550 km), lo que entrega baja latencia (20–40 ms) y alta velocidad (100–250 Mbps). Perfecto para videollamadas, trabajo remoto y streaming en cualquier punto de Aysén.
         </p>
       </div>
