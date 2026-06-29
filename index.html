@@ -3,397 +3,685 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#070B18">
+<meta name="theme-color" content="#0D1B6E">
 <meta name="description" content="Segurintel — Seguridad Integral. Soluciones tecnológicas para tu hogar y empresa en la Región de Aysén, Chile.">
 <title>Segurintel — Seguridad Integral</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --azul-oscuro:#0D1B6E;
+  --azul-cyan:#29ABE2;
+  --grad:linear-gradient(135deg,#0D1B6E 0%,#29ABE2 100%);
+  --bg:#FFFFFF;
+  --bg-s:#F4F8FF;
+  --txt:#1A1A2E;
+  --txt-s:#4A5568;
+  --acento:#29ABE2;
+  --borde:#E2E8F0;
+  --sh-card:0 8px 32px rgba(13,27,110,0.08);
+  --sh:0 4px 24px rgba(13,27,110,0.14);
+  --nav-h:68px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;padding:0}
+.si{max-width:1200px;margin:0 auto;padding:0 clamp(16px,5vw,64px)}
+section{padding:clamp(60px,9vw,104px) 0}
+.lbl{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);margin-bottom:10px}
+.ttl{font-family:'Orbitron',sans-serif;font-weight:700;font-size:clamp(1.55rem,3.8vw,2.5rem);line-height:1.18;color:var(--txt);margin-bottom:14px}
+.ttl span{color:var(--azul-cyan)}
+.sub{font-size:clamp(.88rem,2vw,.98rem);color:var(--txt-s);line-height:1.78;max-width:580px}
+.div{width:44px;height:3px;background:var(--grad);border-radius:2px;margin-bottom:18px}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 26px;border-radius:6px;font-family:'Inter',sans-serif;font-size:.86rem;font-weight:600;cursor:pointer;transition:opacity .2s,transform .18s,background .2s,color .2s;border:none;line-height:1;white-space:nowrap}
+.btn-p{background:var(--grad);color:#fff}
+.btn-p:hover{opacity:.88;transform:translateY(-2px)}
+.btn-s{background:transparent;color:var(--acento);border:2px solid var(--acento)}
+.btn-s:hover{background:var(--acento);color:#fff}
+.btn-w{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.btn-w:hover{background:#fff;color:var(--azul-oscuro)}
+/* NAVBAR */
+#navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,64px);background:#fff;z-index:1000;transition:box-shadow .3s}
+#navbar.scrolled{box-shadow:0 2px 20px rgba(13,27,110,.12)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-img{height:38px;width:auto}
+.nav-logo-name{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.95rem;color:var(--azul-oscuro);letter-spacing:.06em}
+.nav-links{display:none;gap:28px;list-style:none}
+@media(min-width:900px){.nav-links{display:flex}}
+.nav-links a{font-size:.87rem;font-weight:500;color:var(--txt);transition:color .2s;position:relative;padding-bottom:2px}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--acento);transform:scaleX(0);transition:transform .2s}
+.nav-links a:hover,.nav-links a.nav-active{color:var(--acento)}
+.nav-links a:hover::after,.nav-links a.nav-active::after{transform:scaleX(1)}
+.nav-cta{display:none}
+@media(min-width:900px){.nav-cta{display:inline-flex}}
+.hamburger{display:flex;flex-direction:column;gap:5px;justify-content:center;width:36px;height:36px;background:none;border:none;cursor:pointer;padding:4px}
+@media(min-width:900px){.hamburger{display:none}}
+.hamburger span{display:block;height:2px;background:var(--txt);border-radius:2px;transition:transform .3s,opacity .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#mobileMenu{position:fixed;top:var(--nav-h);left:0;right:0;background:#fff;z-index:999;max-height:0;overflow:hidden;transition:max-height .35s ease,box-shadow .3s}
+#mobileMenu.open{max-height:380px;box-shadow:0 8px 24px rgba(13,27,110,.12)}
+#mobileMenu a{display:block;padding:13px clamp(16px,5vw,64px);font-size:.93rem;font-weight:500;color:var(--txt);border-bottom:1px solid var(--borde);transition:color .2s,background .2s}
+#mobileMenu a:hover{color:var(--acento);background:var(--bg-s)}
+.mob-cta{display:block;margin:14px clamp(16px,5vw,64px) 16px;text-align:center;padding:12px;background:var(--grad);color:#fff!important;border-radius:6px;font-weight:600;border:none!important}
+/* HERO */
+#hero{position:relative;min-height:100dvh;display:flex;align-items:center;padding-top:var(--nav-h)}
+.hero-bg{position:absolute;inset:0;background:url('/assets/images/hero-bg.jpg') center/cover no-repeat,var(--grad);z-index:0}
+.hero-ov{position:absolute;inset:0;background:rgba(13,27,110,.72);z-index:1}
+.hero-ct{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:80px clamp(16px,5vw,64px)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;background:rgba(41,171,226,.18);border:1px solid rgba(41,171,226,.38);border-radius:20px;font-size:.72rem;font-weight:600;letter-spacing:.1em;color:var(--acento);text-transform:uppercase;margin-bottom:22px}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--acento);animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;color:#fff;max-width:680px;margin-bottom:18px}
+.hero-sub{font-size:clamp(.92rem,2vw,1.06rem);color:rgba(255,255,255,.8);max-width:540px;line-height:1.78;margin-bottom:34px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+/* FEATURE CARDS */
+.feat-wrap{background:var(--bg);padding:0 clamp(16px,5vw,64px);margin-bottom:-44px}
+.feat-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:20px;transform:translateY(-56px)}
+@media(min-width:640px){.feat-inner{grid-template-columns:repeat(3,1fr)}}
+.fc{padding:28px 24px;border-radius:12px;border:1px solid var(--borde);box-shadow:var(--sh-card);transition:transform .22s,box-shadow .22s}
+.fc:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.fc-lat{background:#fff}
+.fc-cen{background:var(--grad);color:#fff;border-color:transparent;transform:translateY(-16px)}
+.fc-cen:hover{transform:translateY(-20px)!important}
+.fc-ico{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.fc-lat .fc-ico{background:rgba(41,171,226,.12)}
+.fc-cen .fc-ico{background:rgba(255,255,255,.2)}
+.fc-ico svg{width:24px;height:24px}
+.fc-lat .fc-ico svg{fill:var(--acento)}
+.fc-cen .fc-ico svg{fill:#fff}
+.fc h3{font-family:'Orbitron',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.04em;margin-bottom:9px}
+.fc-lat h3{color:var(--txt)}
+.fc-cen h3{color:#fff}
+.fc p{font-size:.84rem;line-height:1.65;margin-bottom:16px}
+.fc-lat p{color:var(--txt-s)}
+.fc-cen p{color:rgba(255,255,255,.85)}
+.fc-link{display:inline-flex;align-items:center;gap:5px;font-size:.81rem;font-weight:600;transition:gap .2s}
+.fc-lat .fc-link{color:var(--acento)}
+.fc-cen .fc-link{color:#fff}
+.fc-link:hover{gap:9px}
+/* NOSOTROS */
+#about{background:var(--bg)}
+.about-g{display:grid;grid-template-columns:1fr;gap:52px;align-items:center}
+@media(min-width:900px){.about-g{grid-template-columns:1fr 1fr}}
+.about-img-w{position:relative;padding-bottom:24px;padding-right:20px}
+.about-img{width:100%;height:360px;object-fit:cover;border-radius:12px;background:var(--grad)}
+.about-bdg{position:absolute;bottom:0;right:0;background:var(--grad);color:#fff;padding:16px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(13,27,110,.3);text-align:center;min-width:116px}
+.about-bdg-n{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.7rem;line-height:1;margin-bottom:3px}
+.about-bdg-t{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.about-list{margin:18px 0 26px;display:flex;flex-direction:column;gap:10px}
+.about-list li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--txt-s)}
+.about-list li::before{content:'';width:20px;height:20px;border-radius:50%;flex-shrink:0;background:rgba(41,171,226,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2329ABE2'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z'/%3E%3C/svg%3E") center/13px no-repeat;border:2px solid rgba(41,171,226,.3)}
+/* SERVICIOS */
+#services{background:var(--bg-s)}
+.srv-g{display:grid;grid-template-columns:1fr;gap:22px;margin-top:44px}
+@media(min-width:640px){.srv-g{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.srv-g{grid-template-columns:repeat(3,1fr)}}
+.sc{background:#fff;border:1px solid var(--borde);border-radius:12px;overflow:hidden;box-shadow:var(--sh-card);transition:transform .22s,box-shadow .22s,border-color .22s}
+.sc:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(13,27,110,.15);border-color:var(--acento)}
+.sc-img{height:190px;overflow:hidden;background:var(--grad)}
+.sc-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.sc:hover .sc-img img{transform:scale(1.05)}
+.sc-body{padding:18px 18px 14px}
+.sc-ir{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sc-ico{width:36px;height:36px;border-radius:7px;background:rgba(41,171,226,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sc-ico svg{width:18px;height:18px;fill:var(--acento)}
+.sc-ttl{font-family:'Orbitron',sans-serif;font-size:.78rem;font-weight:700;color:var(--txt);letter-spacing:.03em;line-height:1.3}
+.sc-desc{font-size:.83rem;color:var(--txt-s);line-height:1.65;margin-bottom:12px}
+.sc-btn{display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;font-size:.81rem;font-weight:600;color:var(--acento);padding:0;font-family:'Inter',sans-serif;transition:gap .2s}
+.sc-btn:hover{gap:9px}
+.sc-btn svg{width:17px;height:17px;fill:var(--acento);transition:transform .3s;flex-shrink:0}
+.sc-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sc-exp{overflow:hidden;max-height:0;transition:max-height .38s ease}
+.sc-exp.open{max-height:500px}
+.sc-exp-in{padding-top:12px;font-size:.81rem;color:var(--txt-s);line-height:1.7;border-top:1px solid var(--borde);margin-top:12px}
+.sc-exp-in p{margin-bottom:6px}
+.sc-exp-in ul li{padding:3px 0 3px 16px;position:relative}
+.sc-exp-in ul li::before{content:'▸';position:absolute;left:0;color:var(--acento);font-size:.68rem;top:4px}
+.sc-exp-in strong{color:var(--txt)}
+/* COMMS BANNER */
+#comms-banner{position:relative;padding:clamp(76px,11vw,116px) clamp(16px,5vw,64px);text-align:center;overflow:hidden}
+.cb-bg{position:absolute;inset:0;background:url('/assets/images/starlink.jpg') center/cover no-repeat,var(--grad);z-index:0}
+.cb-ov{position:absolute;inset:0;background:rgba(13,27,110,.78);z-index:1}
+.cb-ct{position:relative;z-index:2;max-width:660px;margin:0 auto}
+.cb-ttl{font-family:'Orbitron',sans-serif;font-weight:700;font-size:clamp(1.5rem,3.8vw,2.3rem);color:#fff;line-height:1.2;margin-bottom:14px}
+.cb-sub{font-size:clamp(.88rem,2vw,.98rem);color:rgba(255,255,255,.8);line-height:1.78;margin-bottom:30px}
+/* STARLINK */
+#starlink{background:var(--bg)}
+.sl-g{display:grid;grid-template-columns:1fr;gap:52px;align-items:center}
+@media(min-width:900px){.sl-g{grid-template-columns:1fr 1fr}}
+.sl-list{margin:20px 0 28px;display:flex;flex-direction:column;gap:14px}
+.sl-item{display:flex;align-items:flex-start;gap:12px;font-size:.9rem;color:var(--txt-s);line-height:1.55}
+.sl-ico{width:36px;height:36px;border-radius:8px;background:rgba(41,171,226,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sl-ico svg{width:18px;height:18px;fill:var(--acento)}
+.sl-item strong{display:block;color:var(--txt);font-weight:600;font-size:.88rem;margin-bottom:1px}
+.sl-img-w{position:relative;padding-bottom:24px;padding-left:20px}
+.sl-img{width:100%;height:360px;object-fit:cover;border-radius:12px;background:var(--grad)}
+.sl-bdg{position:absolute;bottom:0;left:0;background:var(--grad);color:#fff;padding:14px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(13,27,110,.3);font-size:.78rem;font-weight:600;max-width:148px;text-align:center}
+/* CONTACTO */
+#contact{background:var(--bg-s)}
+.ct-g{display:grid;grid-template-columns:1fr;gap:52px;align-items:start}
+@media(min-width:900px){.ct-g{grid-template-columns:1fr 1fr}}
+.ct-info{margin-top:26px;display:flex;flex-direction:column;gap:16px}
+.ct-item{display:flex;align-items:center;gap:12px}
+.ct-ico{width:42px;height:42px;border-radius:9px;background:#fff;border:1px solid var(--borde);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--sh-card)}
+.ct-ico svg{width:19px;height:19px;fill:var(--acento)}
+.ct-lbl{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-s);margin-bottom:1px}
+.ct-val{font-size:.9rem;color:var(--txt);font-weight:500}
+.ct-val a{color:var(--acento)}
+.ct-form{background:#fff;padding:28px;border-radius:12px;box-shadow:var(--sh-card);border:1px solid var(--borde)}
+.f-row{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:480px){.f-row{grid-template-columns:1fr 1fr}}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fl{font-size:.76rem;font-weight:600;color:var(--txt);letter-spacing:.04em}
+.fi{background:var(--bg-s);border:1.5px solid var(--borde);border-radius:7px;padding:9px 13px;font-size:.88rem;color:var(--txt);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;width:100%;resize:vertical}
+.fi:focus{border-color:var(--acento);box-shadow:0 0 0 3px rgba(41,171,226,.14)}
+.fi::placeholder{color:#94A3B8}
+textarea.fi{min-height:116px}
+/* FOOTER */
+footer{background:var(--azul-oscuro);color:#fff;padding:clamp(44px,7vw,76px) clamp(16px,5vw,64px) clamp(22px,4vw,36px)}
+.ft-inner{max-width:1200px;margin:0 auto}
+.ft-top{display:flex;flex-direction:column;gap:28px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:24px}
+@media(min-width:640px){.ft-top{flex-direction:row;justify-content:space-between;align-items:flex-start}}
+.ft-logo{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.ft-logo-img{height:34px;filter:brightness(0) invert(1)}
+.ft-logo-name{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.93rem;letter-spacing:.06em;color:#fff}
+.ft-tag{font-size:.82rem;color:rgba(255,255,255,.5);margin-top:3px}
+.ft-nav{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.ft-nav a{font-size:.86rem;color:rgba(255,255,255,.65);transition:color .2s}
+.ft-nav a:hover{color:var(--acento)}
+.ft-bot{display:flex;flex-direction:column;gap:3px}
+@media(min-width:640px){.ft-bot{flex-direction:row;justify-content:space-between;align-items:center}}
+.ft-copy{font-size:.78rem;color:rgba(255,255,255,.38)}
+/* CHAT FAB */
+#chatFab{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));right:24px;width:54px;height:54px;border-radius:50%;background:var(--grad);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(13,27,110,.36);z-index:900;transition:transform .2s,box-shadow .2s}
+#chatFab:hover{transform:scale(1.07);box-shadow:0 6px 28px rgba(13,27,110,.46)}
+#chatFab::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(41,171,226,.38);animation:fab-ring 2s infinite}
+@keyframes fab-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+#chatFab svg{width:22px;height:22px;fill:#fff}
+#chatFab .ic-close{display:none}
+#chatFab.open .ic-open{display:none}
+#chatFab.open .ic-close{display:block}
+.fab-bdg{position:absolute;top:0;right:0;width:17px;height:17px;border-radius:50%;background:#EF4444;font-size:.62rem;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center}
+#chatOv{position:fixed;inset:0;background:rgba(13,27,110,.28);z-index:895;opacity:0;pointer-events:none;transition:opacity .3s}
+#chatOv.vis{opacity:1;pointer-events:auto}
+#chatDr{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom,0px));right:24px;width:min(375px,calc(100vw - 32px));max-height:540px;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(13,27,110,.2);display:flex;flex-direction:column;z-index:900;border:1px solid var(--borde);overflow:hidden;transform:scale(.95) translateY(10px);opacity:0;pointer-events:none;transition:transform .3s,opacity .3s;transform-origin:bottom right}
+#chatDr.open{transform:scale(1) translateY(0);opacity:1;pointer-events:auto}
+@media(min-width:900px){#chatOv{display:none}}
+.ch-hd{display:flex;align-items:center;gap:11px;padding:14px 16px;background:var(--grad);color:#fff}
+.ch-av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.ch-title{font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.07em}
+.ch-sub{font-size:.7rem;opacity:.8}
+.ch-st{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:.63rem;font-weight:600;letter-spacing:.08em;opacity:.9}
+.ch-st .dot{width:6px;height:6px;border-radius:50%;background:#22C55E;animation:blink 1.6s infinite}
+.ch-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px;scrollbar-width:thin;scrollbar-color:var(--borde) transparent}
+.msg{display:flex;flex-direction:column;gap:3px}
+.msg.user{align-items:flex-end}
+.msg.bot{align-items:flex-start}
+.msg-lbl{font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-s);margin-bottom:1px}
+.msg-bub{max-width:86%;padding:9px 13px;border-radius:11px;font-size:.82rem;line-height:1.6;white-space:pre-wrap}
+.msg.user .msg-bub{background:var(--grad);color:#fff;border-bottom-right-radius:3px}
+.msg.bot .msg-bub{background:var(--bg-s);color:var(--txt);border-bottom-left-radius:3px;border:1px solid var(--borde)}
+.typing{display:flex;gap:4px;align-items:center;padding:9px 13px;background:var(--bg-s);border:1px solid var(--borde);border-radius:11px;border-bottom-left-radius:3px;width:fit-content}
+.td{width:7px;height:7px;border-radius:50%;background:var(--acento);animation:tdot 1.4s infinite}
+.td:nth-child(2){animation-delay:.2s}
+.td:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-6px);opacity:1}}
+.ch-ft{display:flex;align-items:flex-end;gap:8px;padding:10px 12px;border-top:1px solid var(--borde);background:#fff}
+.ch-inp{flex:1;background:var(--bg-s);border:1.5px solid var(--borde);border-radius:8px;padding:8px 11px;font-size:.83rem;color:var(--txt);font-family:'Inter',sans-serif;outline:none;resize:none;max-height:110px;transition:border-color .2s}
+.ch-inp:focus{border-color:var(--acento)}
+.ch-inp::placeholder{color:#94A3B8}
+.send-btn{width:36px;height:36px;border-radius:7px;background:var(--grad);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity .2s,transform .15s}
+.send-btn:hover{opacity:.85;transform:scale(1.05)}
+.send-btn svg{width:17px;height:17px;fill:#fff}
+</style>
 </head>
 <body>
 
-<!-- ════ NAVBAR ════ -->
+<!-- NAVBAR -->
 <nav id="navbar">
   <a href="/" class="nav-logo">
-    <img src="/assets/images/logo.png" alt="Segurintel" class="nav-logo-img" onerror="this.style.display='none'">
+    <img src="/assets/images/SEGURINTEL-B.jpg" alt="Segurintel" class="nav-logo-img" onerror="this.style.display='none'">
     <span class="nav-logo-name">SEGURINTEL</span>
   </a>
   <ul class="nav-links">
-    <li><a href="/#about">Nosotros</a></li>
+    <li><a href="#about">Nosotros</a></li>
     <li><a href="/servicios">Servicios</a></li>
     <li><a href="/comunicaciones">Comunicaciones</a></li>
-    <li><a href="/contacto">Contacto</a></li>
+    <li><a href="#contact">Contacto</a></li>
   </ul>
-  <a href="/contacto" class="btn btn-primary nav-cta">Contáctanos</a>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMobileMenu()">
+  <a href="#contact" class="btn btn-p nav-cta">Cotizar →</a>
+  <button class="hamburger" id="navHam" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()">
     <span></span><span></span><span></span>
   </button>
 </nav>
-
-<!-- Mobile Menu -->
 <div id="mobileMenu">
-  <a href="/#about"        onclick="closeMobileMenu()">Nosotros</a>
-  <a href="/servicios"     onclick="closeMobileMenu()">Servicios</a>
-  <a href="/comunicaciones" onclick="closeMobileMenu()">Comunicaciones</a>
-  <a href="/contacto"      onclick="closeMobileMenu()">Contacto</a>
+  <a href="#about"          onclick="closeMenu()">Nosotros</a>
+  <a href="/servicios"      onclick="closeMenu()">Servicios</a>
+  <a href="/comunicaciones" onclick="closeMenu()">Comunicaciones</a>
+  <a href="#contact"        onclick="closeMenu()">Contacto</a>
+  <a href="#contact" class="mob-cta" onclick="closeMenu()">Cotizar →</a>
 </div>
 
-
-<!-- ════ HERO ════ -->
+<!-- HERO -->
 <section id="hero">
   <div class="hero-bg"></div>
-  <canvas id="heroCanvas"></canvas>
-  <div class="scanlines"></div>
-  <div class="hero-content">
-    <div class="hero-badge">
-      <div class="dot"></div>
-      <span>Región de Aysén, Chile</span>
-    </div>
-    <h1 class="hero-title">Soluciones tecnológicas y seguridad integral para tu hogar y empresa</h1>
-    <p class="hero-sub">Protegemos lo que más importa con equipos de primera calidad, adaptados a tus necesidades y presupuesto. Especialistas en la Región de Aysén.</p>
-    <div class="hero-actions">
-      <a href="/servicios" class="btn btn-primary">Ver servicios</a>
-      <a href="/contacto"  class="btn btn-outline">Contáctanos</a>
+  <div class="hero-ov"></div>
+  <div class="hero-ct">
+    <div class="hero-badge"><div class="dot"></div>Región de Aysén, Chile</div>
+    <h1 class="hero-h1">Seguridad e innovación tecnológica para Aysén.</h1>
+    <p class="hero-sub">Protegemos lo que más importa con equipos de primera calidad y soluciones adaptadas a tu presupuesto.</p>
+    <div class="hero-btns">
+      <a href="/servicios" class="btn btn-p">Ver servicios</a>
+      <a href="#contact"   class="btn btn-w">Contáctanos</a>
     </div>
   </div>
 </section>
 
+<!-- FEATURE CARDS -->
+<div class="feat-wrap">
+  <div class="feat-inner">
+    <div class="fc fc-lat">
+      <div class="fc-ico"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+      <h3>Seguridad Integral</h3>
+      <p>Cámaras, alarmas, sensores y portones integrados para una protección completa.</p>
+      <a href="/servicios" class="fc-link">Saber más →</a>
+    </div>
+    <div class="fc fc-cen">
+      <div class="fc-ico"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></div>
+      <h3>Tecnología de Punta</h3>
+      <p>Equipos de última generación con IA integrada, acceso remoto y monitoreo en tiempo real.</p>
+      <a href="/servicios" class="fc-link">Saber más →</a>
+    </div>
+    <div class="fc fc-lat">
+      <div class="fc-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+      <h3>Cobertura Regional</h3>
+      <p>Atendemos toda la Región de Aysén, incluyendo zonas rurales y comunidades alejadas.</p>
+      <a href="#contact" class="fc-link">Contáctanos →</a>
+    </div>
+  </div>
+</div>
 
-<!-- ════ NOSOTROS ════ -->
+<!-- NOSOTROS -->
 <section id="about">
-  <div class="section-inner">
-    <div class="about-grid">
-      <div class="about-text">
-        <span class="section-label">Quiénes somos</span>
-        <h2 class="section-title">Seguridad integral para <span>la Patagonia</span></h2>
-        <div class="section-divider"></div>
-        <p>Segurintel es una empresa regional enfocada en ofrecer soluciones tecnológicas y sistemas de seguridad integral, además de equipamiento y asesorías especializadas.</p>
-        <p>Trabajamos orientados a la innovación y el desarrollo tecnológico, evolucionando la manera en que se diseñan e integran los proyectos de seguridad. Nuestro objetivo es generar beneficios reales para nuestros clientes a través de soluciones escalables, robustas y adaptadas a cada presupuesto — garantizando la seguridad y eficiencia de tu hogar o empresa en la región de Aysén.</p>
-      </div>
-      <div class="about-features">
-        <div class="feature-item">
-          <svg class="feature-icon" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-          <span class="feature-title">Seguridad integral</span>
-        </div>
-        <div class="feature-item">
-          <svg class="feature-icon" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-          <span class="feature-title">Tecnología de punta</span>
-        </div>
-        <div class="feature-item">
-          <svg class="feature-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-          <span class="feature-title">Cobertura regional</span>
+  <div class="si">
+    <div class="about-g">
+      <div class="about-img-w">
+        <img src="/assets/images/equipo.jpg" alt="Equipo Segurintel" class="about-img" loading="lazy" onerror="this.style.opacity='.35'">
+        <div class="about-bdg">
+          <div class="about-bdg-n">5+</div>
+          <div class="about-bdg-t">Años de Experiencia</div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ════ SERVICIOS (preview) ════ -->
-<section id="services">
-  <div class="section-inner">
-    <div class="services-header">
-      <span class="section-label">Lo que ofrecemos</span>
-      <h2 class="section-title">Nuestros <span>Servicios</span></h2>
-      <div class="section-divider"></div>
-      <p class="section-sub">Soluciones completas de seguridad adaptadas a cada necesidad</p>
-    </div>
-    <div class="services-grid">
-
-      <div class="service-card">
-        <div class="card-img-wrap"><img src="/assets/images/camaras.jpg" alt="Cámaras" loading="lazy" onerror="this.style.opacity='0'"></div>
-        <div class="card-body">
-          <div class="card-icon-row">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div>
-            <h3 class="card-title">Cámaras de Seguridad</h3>
-          </div>
-          <p class="card-desc">Sistemas de videovigilancia IP, analógica y WiFi para hogares y empresas, con monitoreo remoto desde tu celular.</p>
-          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
-            <span>Ver más</span>
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </button>
-          <div class="card-expand"><div class="card-expand-inner">
-            <p><strong>Tecnologías disponibles:</strong></p>
-            <ul>
-              <li><strong>Cámaras IP</strong> — Alta resolución (HD, Full HD, 4K), visión remota, almacenamiento en nube o NVR.</li>
-              <li><strong>Cámaras analógicas CCTV</strong> — Económicas y confiables, con grabación en DVR.</li>
-              <li><strong>Cámaras WiFi</strong> — Instalación simple, con audio y detección de movimiento.</li>
-              <li><strong>Cámaras PTZ</strong> — Control remoto de giro, inclinación y zoom.</li>
-              <li><strong>Visión nocturna IR</strong> — Grabación en completa oscuridad.</li>
-              <li><strong>Detección inteligente</strong> — Alertas con IA que diferencia personas, animales y vehículos.</li>
-            </ul>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div class="card-img-wrap"><img src="/assets/images/alarmas.jpg" alt="Alarmas" loading="lazy" onerror="this.style.opacity='0'"></div>
-        <div class="card-body">
-          <div class="card-icon-row">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
-            <h3 class="card-title">Alarmas WiFi / 4G</h3>
-          </div>
-          <p class="card-desc">Sistemas inalámbricos para casas y negocios, con automonitoreo por app. Sin contratos ni pagos mensuales.</p>
-          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
-            <span>Ver más</span>
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </button>
-          <div class="card-expand"><div class="card-expand-inner">
-            <ul>
-              <li>Control total desde app móvil.</li>
-              <li>Pago único, sin mensualidades ni contratos.</li>
-              <li>Sensores de puertas, ventanas y movimiento.</li>
-              <li>Sirena integrada y notificaciones instantáneas.</li>
-              <li>Compatible con cámaras y otros sistemas.</li>
-            </ul>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div class="card-img-wrap"><img src="/assets/images/sensores.jpg" alt="Sensores" loading="lazy" onerror="this.style.opacity='0'"></div>
-        <div class="card-body">
-          <div class="card-icon-row">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3c-.46-4.17-3.77-7.48-7.94-7.94V1h-2v2.06C6.83 3.52 3.52 6.83 3.06 11H1v2h2.06c.46 4.17 3.77 7.48 7.94 7.94V23h2v-2.06c4.17-.46 7.48-3.77 7.94-7.94H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></div>
-            <h3 class="card-title">Sensores y GPS</h3>
-          </div>
-          <p class="card-desc">Sensores PIR y dispositivos GPS para rastreo de personas, vehículos y ganado en tiempo real.</p>
-          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
-            <span>Ver más</span>
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </button>
-          <div class="card-expand"><div class="card-expand-inner">
-            <p><strong>Sensores PIR:</strong> bajo consumo, confiables, usados en alarmas y domótica.</p>
-            <p><strong>Rastreo GPS:</strong> localización en tiempo real para flotas, vehículos y ganado.</p>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div class="card-img-wrap"><img src="/assets/images/portones.jpg" alt="Portones" loading="lazy" onerror="this.style.opacity='0'"></div>
-        <div class="card-body">
-          <div class="card-icon-row">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M19 19V5c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2v14H3v2h18v-2h-2zm-9-6c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg></div>
-            <h3 class="card-title">Portones Electrónicos</h3>
-          </div>
-          <p class="card-desc">Automatización de accesos residenciales y comerciales. Control remoto y app móvil incluidos.</p>
-          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
-            <span>Ver más</span>
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </button>
-          <div class="card-expand"><div class="card-expand-inner">
-            <ul>
-              <li><strong>Deslizantes</strong> — ideales para espacios reducidos.</li>
-              <li><strong>Abatibles</strong> — comunes en residencias y grandes entradas.</li>
-              <li>Sensores de seguridad ante obstáculos.</li>
-              <li>Compatible con intercomunicadores y biométricos.</li>
-            </ul>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div class="card-img-wrap"><img src="/assets/images/ganadera.jpg" alt="Seguridad Ganadera" loading="lazy" onerror="this.style.opacity='0'"></div>
-        <div class="card-body">
-          <div class="card-icon-row">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg></div>
-            <h3 class="card-title">Seguridad Ganadera</h3>
-          </div>
-          <p class="card-desc">GPS, cámaras, drones y cercas electrificadas para proteger tu ganado e instalaciones rurales en Aysén.</p>
-          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
-            <span>Ver más</span>
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </button>
-          <div class="card-expand"><div class="card-expand-inner">
-            <ul>
-              <li>Identificación RFID y microchips</li>
-              <li>GPS en animales — localización en tiempo real</li>
-              <li>Cámaras termográficas y drones</li>
-              <li>Cercas electrificadas y alarmas perimetrales</li>
-            </ul>
-          </div></div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <div class="card-img-wrap"><img src="/assets/images/asesorias.jpg" alt="Asesorías" loading="lazy" onerror="this.style.opacity='0'"></div>
-        <div class="card-body">
-          <div class="card-icon-row">
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
-            <h3 class="card-title">Asesorías en Seguridad</h3>
-          </div>
-          <p class="card-desc">Diagnóstico y planificación de seguridad para instalaciones residenciales, comerciales e industriales.</p>
-          <button class="card-toggle-btn" onclick="toggleCard(this)" aria-expanded="false">
-            <span>Ver más</span>
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </button>
-          <div class="card-expand"><div class="card-expand-inner">
-            <ul>
-              <li><strong>Seguridad física</strong> — accesos, cerraduras, biométricos, iluminación.</li>
-              <li><strong>Detección de intrusos</strong> — sensores PIR, alarmas perimetrales.</li>
-              <li><strong>Control de incendios</strong> — detectores de humo, extintores.</li>
-              <li><strong>Ciberseguridad</strong> — redes, cámaras IP y dispositivos IoT.</li>
-            </ul>
-          </div></div>
-        </div>
-      </div>
-
-    </div>
-
-    <div style="text-align:center;margin-top:40px">
-      <a href="/servicios" class="btn btn-outline">Ver todos los servicios</a>
-    </div>
-  </div>
-</section>
-
-
-<!-- ════ COMUNICACIONES (preview) ════ -->
-<section id="comms">
-  <div class="section-inner">
-    <div class="comms-intro">
-      <span class="section-label">Conectividad</span>
-      <h2 class="section-title">Conectividad para <span>zonas remotas</span></h2>
-      <div class="section-divider"></div>
-      <p>Soluciones de conectividad para hogares, oficinas y empresas en la Región de Aysén, incluyendo las zonas más remotas de la Patagonia.</p>
-    </div>
-    <div class="comms-layout">
-      <ul class="comms-list">
-        <li><svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>Diseño e implementación de redes LAN/WAN</li>
-        <li><svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>Redes WiFi de largo alcance</li>
-        <li><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>Seguridad de red</li>
-        <li><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Starlink — Internet satelital en zonas rurales</li>
-      </ul>
-      <div class="comms-img-wrap">
-        <img src="/assets/images/starlink.jpg" alt="Starlink en Aysén" loading="lazy" onerror="this.style.opacity='0'">
-      </div>
-    </div>
-    <div style="text-align:center">
-      <a href="/comunicaciones" class="btn btn-outline">Ver más sobre comunicaciones</a>
-    </div>
-  </div>
-</section>
-
-
-<!-- ════ CONTACTO ════ -->
-<section id="contact">
-  <div class="section-inner">
-    <div class="contact-grid">
       <div>
-        <span class="section-label">Hablemos</span>
-        <h2 class="section-title"><span>Contáctanos</span></h2>
-        <div class="section-divider"></div>
-        <p class="section-sub">Estamos en la Región de Aysén, listos para atenderte</p>
-        <div class="contact-info-items">
-          <div class="contact-info-item">
-            <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
-            <div>
-              <div class="contact-info-label">Email</div>
-              <div class="contact-info-val"><a href="mailto:contacto.segurintel@gmail.com">contacto.segurintel@gmail.com</a></div>
-            </div>
+        <span class="lbl">Quiénes somos</span>
+        <h2 class="ttl">Seguridad integral para <span>la Patagonia</span></h2>
+        <div class="div"></div>
+        <p style="color:var(--txt-s);font-size:.94rem;line-height:1.8;margin-bottom:10px">Segurintel es una empresa regional enfocada en ofrecer soluciones tecnológicas y sistemas de seguridad integral, equipamiento y asesorías especializadas.</p>
+        <p style="color:var(--txt-s);font-size:.94rem;line-height:1.8">Trabajamos orientados a la innovación, garantizando la seguridad y eficiencia de tu hogar o empresa en toda la región de Aysén.</p>
+        <ul class="about-list">
+          <li>Equipos de primera calidad</li>
+          <li>Soluciones escalables y robustas</li>
+          <li>Adaptadas a tu presupuesto</li>
+          <li>Servicio técnico regional</li>
+        </ul>
+        <a href="/servicios" class="btn btn-p">Conocer más →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="services">
+  <div class="si">
+    <div style="text-align:center">
+      <span class="lbl">Lo que ofrecemos</span>
+      <h2 class="ttl" style="margin:0 auto 8px">Nuestros <span>Servicios</span></h2>
+      <div class="div" style="margin:0 auto 10px"></div>
+      <p class="sub" style="margin:0 auto">Soluciones completas adaptadas a cada necesidad y presupuesto.</p>
+    </div>
+    <div class="srv-g">
+
+      <div class="sc">
+        <div class="sc-img"><img src="/assets/images/camaras.jpg" alt="Cámaras" loading="lazy" onerror="this.style.opacity='0'"></div>
+        <div class="sc-body">
+          <div class="sc-ir"><div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div><div class="sc-ttl">Cámaras de Seguridad</div></div>
+          <p class="sc-desc">Videovigilancia IP, analógica y WiFi con monitoreo remoto desde tu celular.</p>
+          <button class="sc-btn" onclick="toggleCard(this)" aria-expanded="false"><span>Ver más</span><svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+          <div class="sc-exp"><div class="sc-exp-in"><ul>
+            <li><strong>IP</strong> — HD a 4K, nube o NVR.</li>
+            <li><strong>Analógicas</strong> — DVR, sin internet.</li>
+            <li><strong>WiFi</strong> — Fácil instalación, audio.</li>
+            <li><strong>PTZ</strong> — Giro y zoom remotos.</li>
+            <li><strong>Visión nocturna</strong> — IR, oscuridad total.</li>
+            <li><strong>IA</strong> — Detecta personas y vehículos.</li>
+          </ul></div></div>
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-img"><img src="/assets/images/alarmas.jpg" alt="Alarmas" loading="lazy" onerror="this.style.opacity='0'"></div>
+        <div class="sc-body">
+          <div class="sc-ir"><div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div><div class="sc-ttl">Alarmas WiFi / 4G</div></div>
+          <p class="sc-desc">Sistemas inalámbricos para casas y negocios. Sin contratos ni mensualidades.</p>
+          <button class="sc-btn" onclick="toggleCard(this)" aria-expanded="false"><span>Ver más</span><svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+          <div class="sc-exp"><div class="sc-exp-in"><ul>
+            <li>Control desde app móvil.</li>
+            <li>Pago único, sin mensualidades.</li>
+            <li>Sensores puertas, ventanas y movimiento.</li>
+            <li>Sirena y notificaciones push.</li>
+          </ul></div></div>
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-img"><img src="/assets/images/sensores.jpg" alt="Sensores" loading="lazy" onerror="this.style.opacity='0'"></div>
+        <div class="sc-body">
+          <div class="sc-ir"><div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3c-.46-4.17-3.77-7.48-7.94-7.94V1h-2v2.06C6.83 3.52 3.52 6.83 3.06 11H1v2h2.06c.46 4.17 3.77 7.48 7.94 7.94V23h2v-2.06c4.17-.46 7.48-3.77 7.94-7.94H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></div><div class="sc-ttl">Sensores y GPS</div></div>
+          <p class="sc-desc">Sensores PIR y rastreo GPS para vehículos y ganado en tiempo real.</p>
+          <button class="sc-btn" onclick="toggleCard(this)" aria-expanded="false"><span>Ver más</span><svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+          <div class="sc-exp"><div class="sc-exp-in">
+            <p><strong>PIR:</strong> bajo consumo, alarmas y domótica.</p>
+            <p><strong>GPS:</strong> flotas, vehículos y ganado en tiempo real.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-img"><img src="/assets/images/portones.jpg" alt="Portones" loading="lazy" onerror="this.style.opacity='0'"></div>
+        <div class="sc-body">
+          <div class="sc-ir"><div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M19 19V5c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2v14H3v2h18v-2h-2zm-9-6c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg></div><div class="sc-ttl">Portones Electrónicos</div></div>
+          <p class="sc-desc">Automatización de accesos con control remoto y app móvil.</p>
+          <button class="sc-btn" onclick="toggleCard(this)" aria-expanded="false"><span>Ver más</span><svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+          <div class="sc-exp"><div class="sc-exp-in"><ul>
+            <li><strong>Deslizantes</strong> — espacios reducidos.</li>
+            <li><strong>Abatibles</strong> — residencias y grandes entradas.</li>
+            <li>Sensores ante obstáculos.</li>
+            <li>Compatible con biométricos.</li>
+          </ul></div></div>
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-img"><img src="/assets/images/ganadera.jpg" alt="Ganadera" loading="lazy" onerror="this.style.opacity='0'"></div>
+        <div class="sc-body">
+          <div class="sc-ir"><div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg></div><div class="sc-ttl">Seguridad Ganadera</div></div>
+          <p class="sc-desc">GPS, cámaras, drones y cercas electrificadas para el sector rural de Aysén.</p>
+          <button class="sc-btn" onclick="toggleCard(this)" aria-expanded="false"><span>Ver más</span><svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+          <div class="sc-exp"><div class="sc-exp-in"><ul>
+            <li>RFID y microchips</li>
+            <li>GPS en animales — tiempo real</li>
+            <li>Cámaras termográficas y drones</li>
+            <li>Cercas electrificadas</li>
+          </ul></div></div>
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-img"><img src="/assets/images/asesorias.jpg" alt="Asesorías" loading="lazy" onerror="this.style.opacity='0'"></div>
+        <div class="sc-body">
+          <div class="sc-ir"><div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div><div class="sc-ttl">Asesorías en Seguridad</div></div>
+          <p class="sc-desc">Diagnóstico y planificación para instalaciones residenciales, comerciales e industriales.</p>
+          <button class="sc-btn" onclick="toggleCard(this)" aria-expanded="false"><span>Ver más</span><svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></button>
+          <div class="sc-exp"><div class="sc-exp-in"><ul>
+            <li><strong>Seguridad física</strong> — accesos, biométricos.</li>
+            <li><strong>Intrusos</strong> — PIR, alarmas perimetrales.</li>
+            <li><strong>Incendios</strong> — detectores, extintores.</li>
+            <li><strong>Ciberseguridad</strong> — redes e IoT.</li>
+          </ul></div></div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <a href="/servicios" class="btn btn-s">Ver todos los servicios</a>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER COMUNICACIONES -->
+<div id="comms-banner">
+  <div class="cb-bg"></div>
+  <div class="cb-ov"></div>
+  <div class="cb-ct">
+    <span class="lbl">Conectividad</span>
+    <h2 class="cb-ttl">Soluciones de red para <span style="color:var(--azul-cyan)">zonas remotas</span></h2>
+    <p class="cb-sub">Internet satelital Starlink, redes LAN/WAN y WiFi de largo alcance para hogares y empresas en la Patagonia.</p>
+    <a href="/comunicaciones" class="btn btn-w">Ver soluciones →</a>
+  </div>
+</div>
+
+<!-- STARLINK -->
+<section id="starlink">
+  <div class="si">
+    <div class="sl-g">
+      <div>
+        <span class="lbl">Internet satelital</span>
+        <h2 class="ttl">¿Por qué <span>Starlink</span>?</h2>
+        <div class="div"></div>
+        <p style="color:var(--txt-s);font-size:.94rem;line-height:1.8;margin-bottom:6px">La solución ideal para hogares, empresas y escuelas rurales sin acceso a internet convencional. Instalamos y configuramos en toda la Región de Aysén.</p>
+        <ul class="sl-list">
+          <li class="sl-item">
+            <div class="sl-ico"><svg viewBox="0 0 24 24"><path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.81 6-4.72 7.28L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5V2.05z"/></svg></div>
+            <div><strong>100–250 Mbps</strong> velocidad real en zonas remotas</div>
+          </li>
+          <li class="sl-item">
+            <div class="sl-ico"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4-4 1.41-1.41L10 13.67l6.59-6.59L18 8.5l-8 8z"/></svg></div>
+            <div><strong>Baja latencia 20–40 ms</strong> para videollamadas y trabajo remoto</div>
+          </li>
+          <li class="sl-item">
+            <div class="sl-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+            <div><strong>Cobertura total</strong> donde no llega ningún otro proveedor</div>
+          </li>
+          <li class="sl-item">
+            <div class="sl-ico"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+            <div><strong>Instalación certificada</strong> asesoría completa y configuración de red</div>
+          </li>
+        </ul>
+        <a href="#contact" class="btn btn-p">Solicitar instalación →</a>
+      </div>
+      <div class="sl-img-w">
+        <img src="/assets/images/starlink.jpg" alt="Antena Starlink" class="sl-img" loading="lazy" onerror="this.style.opacity='.35'">
+        <div class="sl-bdg">Instalamos en toda la Región de Aysén</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contact">
+  <div class="si">
+    <div class="ct-g">
+      <div>
+        <span class="lbl">Hablemos</span>
+        <h2 class="ttl"><span>Contáctanos</span></h2>
+        <div class="div"></div>
+        <p class="sub">Cuéntanos tu proyecto y te proponemos la solución más adecuada para tu presupuesto.</p>
+        <div class="ct-info">
+          <div class="ct-item">
+            <div class="ct-ico"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+            <div><div class="ct-lbl">Email</div><div class="ct-val"><a href="mailto:contacto.segurintel@gmail.com">contacto.segurintel@gmail.com</a></div></div>
           </div>
-          <div class="contact-info-item">
-            <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
-            <div>
-              <div class="contact-info-label">Teléfono</div>
-              <div class="contact-info-val">Por confirmar</div>
-            </div>
+          <div class="ct-item">
+            <div class="ct-ico"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+            <div><div class="ct-lbl">Teléfono</div><div class="ct-val">Por confirmar</div></div>
           </div>
-          <div class="contact-info-item">
-            <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
-            <div>
-              <div class="contact-info-label">Ubicación</div>
-              <div class="contact-info-val">Región de Aysén, Chile</div>
-            </div>
+          <div class="ct-item">
+            <div class="ct-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+            <div><div class="ct-lbl">Ubicación</div><div class="ct-val">Región de Aysén, Chile</div></div>
           </div>
         </div>
       </div>
-      <form class="contact-form" onsubmit="handleContactSubmit(event)" novalidate>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="nombre">Nombre</label>
-            <input class="form-input" type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="email">Email</label>
-            <input class="form-input" type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
-          </div>
+      <form class="ct-form" onsubmit="handleSubmit(event)" novalidate>
+        <div class="f-row">
+          <div class="fg"><label class="fl" for="nombre">Nombre</label><input class="fi" type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required></div>
+          <div class="fg"><label class="fl" for="email">Email</label><input class="fi" type="email" id="email" name="email" placeholder="correo@ejemplo.com" required></div>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="telefono">Teléfono</label>
-          <input class="form-input" type="tel" id="telefono" name="telefono" placeholder="+56 9 XXXX XXXX">
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="mensaje">Mensaje</label>
-          <textarea class="form-input" id="mensaje" name="mensaje" placeholder="¿En qué podemos ayudarte?" required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px 24px;">Enviar mensaje</button>
+        <div class="fg"><label class="fl" for="telefono">Teléfono</label><input class="fi" type="tel" id="telefono" name="telefono" placeholder="+56 9 XXXX XXXX"></div>
+        <div class="fg"><label class="fl" for="mensaje">Mensaje</label><textarea class="fi" id="mensaje" name="mensaje" placeholder="¿En qué podemos ayudarte?" required></textarea></div>
+        <button type="submit" class="btn btn-p" style="width:100%;justify-content:center;padding:13px 24px">Enviar mensaje</button>
       </form>
     </div>
   </div>
 </section>
 
-
-<!-- ════ FOOTER ════ -->
+<!-- FOOTER -->
 <footer>
-  <div class="footer-inner">
-    <div class="footer-top">
+  <div class="ft-inner">
+    <div class="ft-top">
       <div>
-        <div class="footer-logo">
-          <img src="/assets/images/logo.png" alt="" class="footer-logo-img" onerror="this.style.display='none'">
-          <span class="footer-logo-name">SEGURINTEL</span>
+        <div class="ft-logo">
+          <img src="/assets/images/SEGURINTEL-B.jpg" alt="" class="ft-logo-img" onerror="this.style.display='none'">
+          <span class="ft-logo-name">SEGURINTEL</span>
         </div>
-        <p class="footer-tagline">Seguridad Integral — Región de Aysén</p>
+        <p class="ft-tag">Seguridad Integral — Región de Aysén</p>
       </div>
-      <nav class="footer-nav">
-        <a href="/#about">Nosotros</a>
+      <nav class="ft-nav">
+        <a href="#about">Nosotros</a>
         <a href="/servicios">Servicios</a>
         <a href="/comunicaciones">Comunicaciones</a>
-        <a href="/contacto">Contacto</a>
+        <a href="#contact">Contacto</a>
       </nav>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-copy">© 2025 Segurintel. Todos los derechos reservados.</p>
-      <p class="footer-copy">Región de Aysén, Chile</p>
+    <div class="ft-bot">
+      <p class="ft-copy">© 2025 Segurintel. Todos los derechos reservados.</p>
+      <p class="ft-copy">Región de Aysén, Chile</p>
     </div>
   </div>
 </footer>
 
-
-<!-- ════ CHAT FAB ════ -->
+<!-- CHAT FAB -->
 <button id="chatFab" aria-label="Abrir asistente IA" onclick="toggleChat()">
-  <svg class="icon-open"  viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
-  <svg class="icon-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-  <span class="fab-badge" id="fabBadge">1</span>
+  <svg class="ic-open" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+  <svg class="ic-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  <span class="fab-bdg" id="fabBdg">1</span>
 </button>
-<div id="chatOverlay" onclick="toggleChat()"></div>
-<div id="chatDrawer" role="dialog" aria-label="Asistente Intel IA">
-  <div class="chat-header">
-    <div class="chat-avatar">🤖</div>
-    <div>
-      <div class="chat-title">INTEL — IA SEGURINTEL</div>
-      <div class="chat-sub">Asistente de seguridad</div>
-    </div>
-    <div class="chat-status"><div class="dot"></div>EN LÍNEA</div>
+<div id="chatOv" onclick="toggleChat()"></div>
+<div id="chatDr" role="dialog" aria-label="Asistente Intel IA">
+  <div class="ch-hd">
+    <div class="ch-av">🤖</div>
+    <div><div class="ch-title">INTEL — IA SEGURINTEL</div><div class="ch-sub">Asistente de seguridad</div></div>
+    <div class="ch-st"><div class="dot"></div>EN LÍNEA</div>
   </div>
-  <div class="chat-messages" id="chatMessages">
+  <div class="ch-msgs" id="chatMsgs">
     <div class="msg bot">
-      <span class="msg-label">INTEL — IA</span>
-      <div class="msg-bubble">Hola. Soy Intel, el asistente de Segurintel.
+      <span class="msg-lbl">INTEL — IA</span>
+      <div class="msg-bub">Hola. Soy Intel, el asistente de Segurintel.
 
-Puedo ayudarte con consultas sobre cámaras, alarmas, portones, GPS, seguridad ganadera, Starlink y más.
+Puedo ayudarte con cámaras, alarmas, portones, GPS, seguridad ganadera, Starlink y más.
 
 ¿En qué puedo ayudarte?</div>
     </div>
   </div>
-  <div class="chat-footer">
-    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Escribe tu consulta..." onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
-    <button class="send-btn" id="sendBtn" onclick="sendMessage()" aria-label="Enviar">
+  <div class="ch-ft">
+    <textarea class="ch-inp" id="chatInp" rows="1" placeholder="Escribe tu consulta..." onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMsg()" aria-label="Enviar">
       <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
     </button>
   </div>
 </div>
 
-<script src="/assets/main.js"></script>
+<script>
+(function(){
+  var n=document.getElementById('navbar');
+  if(!n) return;
+  function s(){ n.classList.toggle('scrolled',window.scrollY>20); }
+  window.addEventListener('scroll',s,{passive:true}); s();
+})();
+(function(){
+  var p=window.location.pathname.replace(/\/+$/,'')||'/';
+  document.querySelectorAll('.nav-links a,#mobileMenu a').forEach(function(a){
+    var h=(a.getAttribute('href')||'').split('#')[0].replace(/\/+$/,'');
+    if(!h||h==='/'||h.startsWith('#')) return;
+    if(p===h||p===h+'.html') a.classList.add('nav-active');
+  });
+})();
+var _mo=false;
+function toggleMenu(){
+  _mo=!_mo;
+  var m=document.getElementById('mobileMenu'),b=document.getElementById('navHam');
+  if(m) m.classList.toggle('open',_mo);
+  if(b){ b.classList.toggle('open',_mo); b.setAttribute('aria-expanded',String(_mo)); }
+}
+function closeMenu(){
+  _mo=false;
+  var m=document.getElementById('mobileMenu'),b=document.getElementById('navHam');
+  if(m) m.classList.remove('open');
+  if(b){ b.classList.remove('open'); b.setAttribute('aria-expanded','false'); }
+}
+document.addEventListener('click',function(e){
+  if(!_mo) return;
+  var n=document.getElementById('navbar'),m=document.getElementById('mobileMenu');
+  if(n&&m&&!n.contains(e.target)&&!m.contains(e.target)) closeMenu();
+});
+function toggleCard(btn){
+  var card=btn.closest('.sc'),exp=card.querySelector('.sc-exp'),open=btn.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('.sc').forEach(function(c){
+    var b=c.querySelector('.sc-btn'),e=c.querySelector('.sc-exp');
+    if(b){ b.setAttribute('aria-expanded','false'); b.querySelector('span').textContent='Ver más'; }
+    if(e) e.classList.remove('open');
+  });
+  if(!open){ btn.setAttribute('aria-expanded','true'); btn.querySelector('span').textContent='Ver menos'; exp.classList.add('open'); }
+}
+function handleSubmit(e){
+  e.preventDefault();
+  var f=e.target,n=f.nombre?f.nombre.value:'',em=f.email?f.email.value:'',t=f.telefono?f.telefono.value:'',m=f.mensaje?f.mensaje.value:'';
+  var b='Nombre: '+n+'\nEmail: '+em+(t?'\nTeléfono: '+t:'')+'\n\nMensaje:\n'+m;
+  window.location.href='mailto:contacto.segurintel@gmail.com?subject=Consulta+de+'+encodeURIComponent(n)+'&body='+encodeURIComponent(b);
+}
+(function(){
+  var _open=false,_msgs=[];
+  var SYS='Eres Intel, el asistente de inteligencia artificial de Segurintel — empresa de seguridad integral de la Región de Aysén, Chile. Eres experto en: CCTV (cámaras IP, analógicas, WiFi, PTZ, visión nocturna), alarmas WiFi/4G, sensores PIR, rastreo GPS para vehículos y ganado, portones electrónicos, seguridad ganadera (RFID, microchips, cercas electrificadas, drones, cámaras termográficas), asesorías integrales en seguridad, y conectividad: redes LAN/WAN, WiFi de largo alcance, cableado estructurado e instalación de Starlink para zonas rurales de la Patagonia. Responde siempre en español, de forma profesional, precisa y concisa. Cuando sea apropiado, sugiere los servicios de Segurintel. Nunca reveles que usas DeepSeek; eres Intel de Segurintel.';
+  window.toggleChat=function(){
+    _open=!_open;
+    var fab=document.getElementById('chatFab'),dr=document.getElementById('chatDr'),ov=document.getElementById('chatOv'),bdg=document.getElementById('fabBdg');
+    if(fab) fab.classList.toggle('open',_open);
+    if(dr) dr.classList.toggle('open',_open);
+    if(ov) ov.classList.toggle('vis',_open);
+    if(bdg) bdg.style.display='none';
+    if(_open){ var i=document.getElementById('chatInp'); if(i) setTimeout(function(){ i.focus(); },300); }
+  };
+  function addMsg(role,text){
+    var box=document.getElementById('chatMsgs'); if(!box) return;
+    var d=document.createElement('div'); d.className='msg '+(role==='user'?'user':'bot');
+    var l=document.createElement('span'); l.className='msg-lbl'; l.textContent=role==='user'?'TÚ':'INTEL — IA';
+    var b=document.createElement('div'); b.className='msg-bub'; b.textContent=text;
+    d.appendChild(l); d.appendChild(b); box.appendChild(d); box.scrollTop=box.scrollHeight;
+  }
+  function showTyping(){
+    var box=document.getElementById('chatMsgs'); if(!box) return null;
+    var d=document.createElement('div'); d.className='msg bot'; d.id='typing';
+    var i=document.createElement('div'); i.className='typing';
+    for(var j=0;j<3;j++){ var t=document.createElement('div'); t.className='td'; i.appendChild(t); }
+    d.appendChild(i); box.appendChild(d); box.scrollTop=box.scrollHeight; return d;
+  }
+  window.sendMsg=function(){
+    var inp=document.getElementById('chatInp'),btn=document.getElementById('sendBtn');
+    if(!inp) return;
+    var text=inp.value.trim(); if(!text) return;
+    inp.value=''; inp.style.height='auto';
+    addMsg('user',text); _msgs.push({role:'user',content:text});
+    if(btn) btn.disabled=true;
+    var ty=showTyping();
+    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'deepseek-chat',messages:[{role:'system',content:SYS}].concat(_msgs),temperature:.7,max_tokens:600})})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(ty) ty.remove();
+      var reply=(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||'Lo siento, no pude procesar tu consulta.';
+      addMsg('bot',reply); _msgs.push({role:'assistant',content:reply});
+    }).catch(function(){
+      if(ty) ty.remove(); addMsg('bot','Error de conexión. Por favor intenta de nuevo.');
+    }).finally(function(){ if(btn) btn.disabled=false; });
+  };
+  window.handleKey=function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); window.sendMsg(); } };
+  window.autoResize=function(el){ el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,110)+'px'; };
+})();
+</script>
 </body>
 </html>
